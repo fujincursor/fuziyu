@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小报3：雷锋帽与爱心</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; background: #eee; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+    .a4 {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      padding: 18mm 15mm;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .cap {
+      width: 60px;
+      height: 36px;
+      background: #2e7d32;
+      border-radius: 0 0 30px 30px;
+      margin: 0 auto 8px;
+      position: relative;
+    }
+    .cap::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #c62828;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .hearts { text-align: center; margin-bottom: 16px; font-size: 20px; color: #c62828; letter-spacing: 8px; }
+    h1 { font-size: 22px; color: #2e7d32; text-align: center; margin: 0 0 16px 0; }
+    .text { font-size: 15px; line-height: 1.9; color: #333; text-indent: 2em; margin-bottom: 10px; }
+    .words { font-size: 16px; color: #c62828; text-align: center; margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="a4">
+    <div class="cap"></div>
+    <div class="hearts">♥ ♥ ♥</div>
+    <h1>雷锋精神</h1>
+    <p class="text">雷锋叔叔有一颗温暖的心。他助人为乐，勤俭节约，热爱集体，把大家的事当成自己的事。</p>
+    <p class="text">我们心里装着雷锋帽上的那颗红五星，也要装着对别人的爱心。帮助别人，快乐自己。</p>
+    <p class="words">助人为乐 · 勤俭节约 · 热爱集体</p>
+  </div>
+</body>
+</html>

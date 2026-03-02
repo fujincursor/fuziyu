@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案二：三节小徽章</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f5f0e8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #8b6914;
+      margin: 0 0 8px 0;
+    }
+    .sub {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .paper {
+      width: 100%;
+      max-width: 420px;
+      min-height: 320px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .badge {
+      flex: 1;
+      max-width: 120px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 4px solid #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .badge.water {
+      background: #b8e0f0;
+      border-color: #2a7ab0;
+    }
+    .badge.electric {
+      background: #fff4c4;
+      border-color: #c9a227;
+    }
+    .badge.food {
+      background: #c8e6c9;
+      border-color: #388e3c;
+    }
+    .icon {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 6px;
+      background: currentColor;
+      border-radius: 4px;
+      opacity: 0.9;
+    }
+    .badge.water .icon { background: #2a7ab0; border-radius: 50% 50% 0 0; height: 28px; }
+    .badge.electric .icon { background: #c9a227; border-radius: 50%; }
+    .badge.food .icon { background: #388e3c; width: 32px; height: 24px; border-radius: 4px; }
+    .label {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #333;
+    }
+    .pinyin {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 2px;
+    }
+    .hint {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>一年级 · 三节三爱</h1>
+  <p class="sub">方案二：三节小徽章</p>
+  <div class="paper">
+    <div class="badge water">
+      <div class="icon"></div>
+      <span class="label">节水</span>
+      <span class="pinyin">jié shuǐ</span>
+    </div>
+    <div class="badge electric">
+      <div class="icon"></div>
+      <span class="label">节电</span>
+      <span class="pinyin">jié diàn</span>
+    </div>
+    <div class="badge food">
+      <div class="icon"></div>
+      <span class="label">节粮</span>
+      <span class="pinyin">jié liáng</span>
+    </div>
+  </div>
+  <p class="hint">参考展示，实际作品请画在 A4 纸上。</p>
+</body>
+</html>

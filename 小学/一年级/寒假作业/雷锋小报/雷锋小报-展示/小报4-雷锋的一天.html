@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小报4：雷锋的一天</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; background: #eee; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+    .a4 {
+      width: 210mm;
+      min-height: 297mm;
+      background: #fff;
+      padding: 18mm 15mm;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    h1 { font-size: 22px; color: #e65100; text-align: center; margin: 0 0 20px 0; }
+    .row { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+    .block { flex: 1; border: 2px solid #ffcc80; border-radius: 8px; padding: 12px; background: #fff8e1; }
+    .time { font-size: 14px; color: #e65100; font-weight: bold; margin-bottom: 6px; }
+    .block p { font-size: 14px; line-height: 1.6; color: #333; margin: 0; }
+    .sun { width: 28px; height: 28px; background: #ffeb3b; border-radius: 50%; margin: 0 auto 6px; }
+    .moon { width: 24px; height: 24px; background: #e0e0e0; border-radius: 50%; margin: 0 auto 6px; }
+    .end { font-size: 14px; color: #e65100; text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="a4">
+    <h1>雷锋的一天</h1>
+    <div class="row">
+      <div class="block">
+        <div class="sun"></div>
+        <p class="time">早上</p>
+        <p>认真读书、学习，把本领学好。</p>
+      </div>
+      <div class="block">
+        <div class="sun"></div>
+        <p class="time">中午</p>
+        <p>爱劳动，不怕累，擦桌子、扫地都抢着干。</p>
+      </div>
+      <div class="block">
+        <div class="moon"></div>
+        <p class="time">晚上</p>
+        <p>帮助有需要的人，做很多好事。</p>
+      </div>
+    </div>
+    <p style="font-size:15px; line-height:1.8; color:#333; text-indent:2em;">雷锋叔叔把每一天都过得很有意义。我们也要像他一样：爱学习、爱劳动、爱帮助人。</p>
+    <p class="end">把每一天都过得有意义</p>
+  </div>
+</body>
+</html>

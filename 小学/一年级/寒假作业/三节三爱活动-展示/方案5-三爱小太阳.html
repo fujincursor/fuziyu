@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案五：三爱小太阳</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #fff8e1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #e65100;
+      margin: 0 0 8px 0;
+    }
+    .sub {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .paper {
+      width: 100%;
+      max-width: 380px;
+      min-height: 340px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .sun-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+    }
+    .sun {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffeb3b, #ff9800);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 4px #ff9800;
+    }
+    .ray {
+      position: absolute;
+      background: #ffc107;
+      height: 8px;
+      border-radius: 4px;
+    }
+    .ray.r1 { width: 50px; top: 45%; right: -40px; transform: rotate(0deg); }
+    .ray.r2 { width: 48px; bottom: 25%; right: -15px; transform: rotate(-45deg); }
+    .ray.r3 { width: 50px; bottom: -25px; left: 35%; transform: rotate(-90deg); }
+    .ray.r4 { width: 48px; bottom: 25%; left: -15px; transform: rotate(-135deg); }
+    .ray.r5 { width: 50px; top: 45%; left: -40px; transform: rotate(180deg); }
+    .love-item {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #333;
+    }
+    .love-item .icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 4px;
+      background: #ff9800;
+      border-radius: 4px;
+    }
+    .love-item.l1 { top: 20%; right: -75px; }
+    .love-item.l2 { bottom: 15%; right: -70px; }
+    .love-item.l3 { bottom: -35px; left: 50%; transform: translateX(-50%); }
+    .love-item .pinyin { font-size: 0.65rem; font-weight: normal; color: #666; }
+    .hint {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>一年级 · 三节三爱</h1>
+  <p class="sub">方案五：三爱小太阳</p>
+  <div class="paper">
+    <div class="sun-wrap">
+      <div class="sun"></div>
+      <span class="ray r1"></span>
+      <span class="ray r2"></span>
+      <span class="ray r3"></span>
+      <span class="ray r4"></span>
+      <span class="ray r5"></span>
+      <div class="love-item l1">
+        <div class="icon"></div>
+        爱学习
+        <span class="pinyin">ài xué xí</span>
+      </div>
+      <div class="love-item l2">
+        <div class="icon"></div>
+        爱劳动
+        <span class="pinyin">ài láo dòng</span>
+      </div>
+      <div class="love-item l3">
+        <div class="icon"></div>
+        爱祖国
+        <span class="pinyin">ài zǔ guó</span>
+      </div>
+    </div>
+  </div>
+  <p class="hint">参考展示，实际作品请画在 A4 纸上。</p>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案四：垃圾分类小能手</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f1f8e9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #33691e;
+      margin: 0 0 8px 0;
+    }
+    .sub {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .paper {
+      width: 100%;
+      max-width: 420px;
+      min-height: 320px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bins {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .bin {
+      width: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bin-box {
+      width: 56px;
+      height: 64px;
+      border: 3px solid #333;
+      border-radius: 0 0 8px 8px;
+      margin-bottom: 6px;
+    }
+    .bin.harmful .bin-box { background: #e57373; }
+    .bin.recycle .bin-box { background: #64b5f6; }
+    .bin.kitchen .bin-box { background: #81c784; }
+    .bin.other .bin-box { background: #bdbdbd; }
+    .bin-name {
+      font-size: 0.7rem;
+      color: #333;
+      text-align: center;
+    }
+    .items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .item {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #333;
+      border: 2px solid #ccc;
+    }
+    .item.i1 { background: #c8e6c9; }
+    .item.i2 { background: #fff9c4; }
+    .item.i3 { background: #ffccbc; }
+    .item.i4 { background: #b3e5fc; }
+    .hint {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>一年级 · 三节三爱</h1>
+  <p class="sub">方案四：垃圾分类小能手</p>
+  <div class="paper">
+    <div class="bins">
+      <div class="bin harmful">
+        <div class="bin-box"></div>
+        <span class="bin-name">有害</span>
+      </div>
+      <div class="bin recycle">
+        <div class="bin-box"></div>
+        <span class="bin-name">可回收</span>
+      </div>
+      <div class="bin kitchen">
+        <div class="bin-box"></div>
+        <span class="bin-name">厨余</span>
+      </div>
+      <div class="bin other">
+        <div class="bin-box"></div>
+        <span class="bin-name">其他</span>
+      </div>
+    </div>
+    <p style="font-size:0.9rem; color:#555; margin-bottom:12px;">把这些东西放进对的桶里：</p>
+    <div class="items">
+      <span class="item i1">果皮</span>
+      <span class="item i2">纸张</span>
+      <span class="item i3">电池</span>
+      <span class="item i4">塑料瓶</span>
+    </div>
+  </div>
+  <p class="hint">参考展示，实际作品请画在 A4 纸上。</p>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方案三：我爱地球的一天</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #e3f2fd;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      font-size: 1.5rem;
+      color: #1565c0;
+      margin: 0 0 8px 0;
+    }
+    .sub {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .paper {
+      width: 100%;
+      max-width: 420px;
+      min-height: 280px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 16px;
+      display: flex;
+      gap: 0;
+    }
+    .col {
+      flex: 1;
+      border-right: 2px solid #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 8px;
+    }
+    .col:last-child { border-right: none; }
+    .time {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 12px;
+    }
+    .sky {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin-bottom: 12px;
+    }
+    .col.morning .sky { background: #ffeb3b; }
+    .col.noon .sky { background: #ffc107; }
+    .col.night .sky { background: #e0e0e0; }
+    .action {
+      width: 48px;
+      height: 48px;
+      background: #81c784;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .action-desc {
+      font-size: 0.8rem;
+      color: #555;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .hint {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>一年级 · 三节三爱</h1>
+  <p class="sub">方案三：我爱地球的一天</p>
+  <div class="paper">
+    <div class="col morning">
+      <span class="time">早上</span>
+      <div class="sky"></div>
+      <div class="action"></div>
+      <span class="action-desc">关灯 / 关水</span>
+    </div>
+    <div class="col noon">
+      <span class="time">中午</span>
+      <div class="sky"></div>
+      <div class="action"></div>
+      <span class="action-desc">光盘不浪费</span>
+    </div>
+    <div class="col night">
+      <span class="time">晚上</span>
+      <div class="sky"></div>
+      <div class="action"></div>
+      <span class="action-desc">关灯节约电</span>
+    </div>
+  </div>
+  <p class="hint">参考展示，实际作品请画在 A4 纸上。</p>
+</body>
+</html>
