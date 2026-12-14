@@ -629,7 +629,7 @@ def write_student_page(doc: Document, set_no: int, level: str, qs: list[Q], star
             fill_problem_cell(table.cell(r, c), qs[number - 1], alt=(r % 2 == 1))
 
 
-ENCOURAGEMENT = "小朋友，看清符号再动笔，你一定可以算出来。"
+ENCOURAGEMENT = "每一道认真算完的题，都是你的小进步。"
 
 
 def write_front_cover(doc: Document):
