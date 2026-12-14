@@ -696,36 +696,74 @@ def write_answer_page(doc: Document, set_no: int, level: str, qs: list[Q]):
             add_text(paragraph, str(q.ans), 11, bold=True, color="1A5276")
 
 
-def write_cover(doc: Document):
-    for paragraph in list(doc.paragraphs):
-        if not paragraph.text:
-            paragraph._element.getparent().remove(paragraph._element)
-    kicker = doc.add_paragraph()
+ENCOURAGEMENT = "小朋友，看清符号再动笔，你一定可以算出来。"
+
+
+def write_front_cover(doc: Document):
+    """封皮。一整页只留书名、一句鼓励，还有姓名。"""
+    table = doc.add_table(rows=1, cols=1)
+    set_table_fixed(table, [186])
+    set_table_borders(table, color="1A5276", sz="12")
+    set_row_height(table.rows[0], 248)
+    cell = table.cell(0, 0)
+    set_cell_margins(cell, top=12, bottom=12, left=10, right=10)
+    set_valign(cell, "center")
+    shade_cell(cell, "F7FBFD")
+
+    kicker = cell_paragraph(cell)
     kicker.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(kicker, 2, 0, 16)
-    add_text(kicker, "小学数学  ·  二年级上学期", 11, color="1A5276")
+    set_paragraph_spacing(kicker, 0, 0, 20)
+    add_text(kicker, "小学数学  ·  二年级上学期", 14, color="1A5276")
 
-    title = doc.add_paragraph()
+    title = cell.add_paragraph()
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(title, 2, 0, 32)
-    add_text(title, "口算练习", 26, bold=True, color=INK)
+    set_paragraph_spacing(title, 6, 0, 40)
+    add_text(title, "口算练习", 36, bold=True, color=INK)
 
-    sub = doc.add_paragraph()
+    sub = cell.add_paragraph()
     sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(sub, 0, 1, 20)
-    add_text(sub, "两位数四则运算", 16, color=INK)
+    set_paragraph_spacing(sub, 2, 0, 26)
+    add_text(sub, "两位数四则运算", 20, color=INK)
+
+    chips = cell.add_paragraph()
+    chips.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    set_paragraph_spacing(chips, 4, 2, 22)
+    add_text(chips, "10 套", 14, bold=True, color="1A5276")
+    add_text(chips, "     每套 100 题", 14, bold=True, color="1A5276")
+    add_text(chips, "     限时 10 分钟", 14, bold=True, color="1A5276")
+
+    quote = cell.add_paragraph()
+    quote.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    set_paragraph_spacing(quote, 10, 8, 32)
+    quote.paragraph_format.left_indent = Mm(8)
+    quote.paragraph_format.right_indent = Mm(8)
+    add_text(quote, ENCOURAGEMENT, 18, bold=True, color="1E7A46")
+    pPr = quote._p.get_or_add_pPr()
+    pBdr = OxmlElement("w:pBdr")
+    for edge in ("top", "bottom"):
+        line = OxmlElement(f"w:{edge}")
+        line.set(qn("w:val"), "single")
+        line.set(qn("w:sz"), "12")
+        line.set(qn("w:space"), "8")
+        line.set(qn("w:color"), "1E7A46")
+        pBdr.append(line)
+    pPr.append(pBdr)
+
+    name = cell.add_paragraph()
+    name.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    set_paragraph_spacing(name, 8, 0, 22)
+    add_text(name, "姓名 __________          班级 __________", 14, color=INK)
+
+
+def write_cover(doc: Document):
+    kicker = doc.add_paragraph()
+    kicker.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    set_paragraph_spacing(kicker, 2, 0, 28)
+    add_text(kicker, "使用说明", 20, bold=True, color=INK)
 
     chips = doc.add_paragraph()
-    chips.alignment = WD_ALIGN_PARAGRAPH.CENTER
     set_paragraph_spacing(chips, 1, 2, 18)
-    add_text(chips, "10 套", 12, bold=True, color="1A5276")
-    add_text(chips, "    每套 100 题", 12, bold=True, color="1A5276")
-    add_text(chips, "    限时 10 分钟", 12, bold=True, color="1A5276")
-
-    name = doc.add_paragraph()
-    name.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(name, 2, 3, 16)
-    add_text(name, "姓名 __________      班级 __________", 11, color=INK)
+    add_text(chips, "10 套，每套 100 题，限时 10 分钟。", 12, color="1A5276")
 
     rule_title = doc.add_paragraph()
     set_paragraph_spacing(rule_title, 2, 1, 16)
@@ -809,7 +847,7 @@ def write_cover(doc: Document):
     set_paragraph_spacing(print_title, 3, 1, 16)
     add_text(print_title, "打印", 13, bold=True, color=INK)
     for text in (
-        "A4 纸，纵向。第 1 页是说明，第 2–21 页给孩子做，第 22–31 页是答案。",
+        "A4 纸，纵向。第 1 页是封皮，第 2 页是说明，第 3–22 页给孩子做，第 23–32 页是答案。",
         "每套两页、共 100 题。可以两页一起限时 10 分钟，也可以每页限时 5 分钟。",
         "除法如果还没学，先做加减乘，除法回头用乘法口诀想。答案页不要提前发给孩子。",
     ):
@@ -825,6 +863,11 @@ def write_cover(doc: Document):
 def build_document(sets: list[list[Q]]) -> Document:
     doc = Document()
     configure_document(doc)
+    for paragraph in list(doc.paragraphs):
+        if not paragraph.text:
+            paragraph._element.getparent().remove(paragraph._element)
+    write_front_cover(doc)
+    doc.add_page_break()
     write_cover(doc)
     for index, (spec, qs) in enumerate(zip(SETS, sets), start=1):
         level = spec[0]
@@ -886,7 +929,14 @@ def validate_document(path: Path, sets: list[list[Q]]) -> None:
         if sample not in examples:
             raise AssertionError(f"封面缺少例题 {sample}")
     if "连续计算" not in cover:
-        raise AssertionError("封面没有说明不出现连续计算")
+        raise AssertionError("说明页没有写明不出现连续计算")
+    all_text = cover + "\n" + "\n".join(
+        cell.text for table in doc.tables for row in table.rows for cell in row.cells
+    )
+    if ENCOURAGEMENT not in all_text:
+        raise AssertionError("封皮缺少鼓励的话")
+    if "第 1 页是封皮" not in cover:
+        raise AssertionError("说明页的页码没有改成封皮之后的页码")
 
 
 def main():
