@@ -629,55 +629,6 @@ def write_student_page(doc: Document, set_no: int, level: str, qs: list[Q], star
             fill_problem_cell(table.cell(r, c), qs[number - 1], alt=(r % 2 == 1))
 
 
-def write_answer_page(doc: Document, set_no: int, level: str, qs: list[Q]):
-    title = doc.add_paragraph()
-    title.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    set_paragraph_spacing(title, 0, 0, 22)
-    add_text(title, f"第 {set_no} 套参考答案", 16, bold=True, color="7B241C")
-    add_text(title, f"  ·  {level}", 12, color="7B241C")
-    add_text(title, "      家长批改用，不要提前给孩子看", 10, color="A93226")
-
-    carry_n = sum(1 for q in qs if q.op == "+" and carries(q.a, q.b))
-    borrow_n = sum(1 for q in qs if q.op == "-" and borrows(q.a, q.b))
-    n_add = sum(1 for q in qs if q.op == "+")
-    n_sub = sum(1 for q in qs if q.op == "-")
-    n_mul = sum(1 for q in qs if q.op == "*")
-    n_div = sum(1 for q in qs if q.op == "/")
-    meta = doc.add_paragraph()
-    set_paragraph_spacing(meta, 1, 2, 14)
-    add_text(
-        meta,
-        f"加法 {n_add} 题（进位 {carry_n}）    减法 {n_sub} 题（退位 {borrow_n}）    "
-        f"乘法 {n_mul} 题    除法 {n_div} 题    每题 1 分，90 分及以上为优秀",
-        9,
-        color=MUTED,
-    )
-
-    cols = 2
-    rows = 50
-    table = doc.add_table(rows=rows, cols=cols)
-    width = 186 / cols
-    set_table_fixed(table, [width] * cols)
-    set_table_borders(table, color="E6D5D2", sz="4")
-    for r in range(rows):
-        set_row_height(table.rows[r], 4.7)
-        for c in range(cols):
-            number = r * cols + c + 1
-            q = qs[number - 1]
-            cell = table.cell(r, c)
-            set_cell_margins(cell, top=0.1, bottom=0.05, left=1.4, right=0.6)
-            set_valign(cell, "center")
-            if r % 2 == 1:
-                shade_cell(cell, "FDF8F7")
-            paragraph = cell_paragraph(cell)
-            paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            set_paragraph_spacing(paragraph, 0, 0, 12)
-            add_text(paragraph, f"{q.a} ", 10, color=INK)
-            add_text(paragraph, q.symbol, 10, bold=True, color=OP_COLOR[q.op])
-            add_text(paragraph, f" {q.b} {EQ} ", 10, color=INK)
-            add_text(paragraph, str(q.ans), 11, bold=True, color="1A5276")
-
-
 ENCOURAGEMENT = "小朋友，看清符号再动笔，你一定可以算出来。"
 
 
@@ -829,9 +780,9 @@ def write_cover(doc: Document):
     set_paragraph_spacing(print_title, 3, 1, 16)
     add_text(print_title, "打印", 13, bold=True, color=INK)
     for text in (
-        "A4 纸，纵向。第 1 页是封皮，第 2 页是说明，第 3–22 页给孩子做，第 23–32 页是答案。",
+        "A4 纸，纵向。第 1 页是封皮，第 2 页是说明，第 3–22 页是练习。",
         "每套两页、共 100 题。可以两页一起限时 10 分钟，也可以每页限时 5 分钟。",
-        "除法如果还没学，先做加减乘，除法回头用乘法口诀想。答案页不要提前发给孩子。",
+        "除法如果还没学，先做加减乘，除法回头用乘法口诀想。",
     ):
         paragraph = doc.add_paragraph()
         set_paragraph_spacing(paragraph, 0, 0, 15)
@@ -857,16 +808,12 @@ def build_document(sets: list[list[Q]]) -> Document:
         write_student_page(doc, index, level, qs, 1)
         doc.add_page_break()
         write_student_page(doc, index, level, qs, 51)
-    for index, (spec, qs) in enumerate(zip(SETS, sets), start=1):
-        doc.add_page_break()
-        write_answer_page(doc, index, spec[0], qs)
     return doc
 
 
 def validate_document(path: Path, sets: list[list[Q]]) -> None:
     doc = Document(str(path))
     student_pages = []
-    answer_pages = []
     for table in doc.tables:
         texts = []
         for row in table.rows:
@@ -879,12 +826,8 @@ def validate_document(path: Path, sets: list[list[Q]]) -> None:
             and not re.search(re.escape(EQ) + r"\s*\d", texts[0])
         ):
             student_pages.append(texts)
-        elif len(texts) == 100 and re.search(re.escape(EQ) + r"\s*\d", texts[0]) and not texts[0].startswith("("):
-            answer_pages.append(texts)
     if len(student_pages) != 20:
         raise AssertionError(f"学生页表格数量是 {len(student_pages)}，应为 20")
-    if len(answer_pages) != 10:
-        raise AssertionError(f"答案页表格数量是 {len(answer_pages)}，应为 10")
     for s, qs in enumerate(sets):
         page_a = student_pages[s * 2]
         page_b = student_pages[s * 2 + 1]
@@ -897,12 +840,7 @@ def validate_document(path: Path, sets: list[list[Q]]) -> None:
             symbols = re.findall("[＋－×÷]", cell)
             if symbols != [q.symbol]:
                 raise AssertionError(f"第{s+1}套第{n}题运算符号异常：{cell}")
-        for n, q in enumerate(qs, start=1):
-            cell = answer_pages[s][n - 1].replace(" ", "")
-            expect = f"{q.a}{q.symbol}{q.b}{EQ}{q.ans}"
-            if cell != expect:
-                raise AssertionError(f"答案不符：期望 {expect}，实际 {cell}")
-    # 封面例题本身必须算对
+    # 说明页上的例题本身必须算对
     cover = "\n".join(p.text for p in doc.paragraphs)
     examples = "\n".join(cell.text for table in doc.tables for row in table.rows for cell in row.cells)
     for sample in ("46 ＋ 27 ＝ 73", "80 － 36 ＝ 44", "6 × 8 ＝ 48", "56 ÷ 7 ＝ 8"):
@@ -913,6 +851,8 @@ def validate_document(path: Path, sets: list[list[Q]]) -> None:
     all_text = cover + "\n" + "\n".join(
         cell.text for table in doc.tables for row in table.rows for cell in row.cells
     )
+    if "参考答案" in all_text:
+        raise AssertionError("文档里还留着答案页")
     if ENCOURAGEMENT not in all_text:
         raise AssertionError("封皮缺少鼓励的话")
     if "第 1 页是封皮" not in cover:
