@@ -564,41 +564,22 @@ def configure_document(doc: Document):
     doc.core_properties.category = "小学数学"
 
 
-def add_answer_line(cell):
-    paragraph = cell.add_paragraph()
-    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(paragraph, 0, 0, 12)
-    paragraph.paragraph_format.left_indent = Mm(7)
-    paragraph.paragraph_format.right_indent = Mm(7)
-    run = paragraph.add_run(" ")
-    set_run_font(run, 8, color=LINE)
-    pPr = paragraph._p.get_or_add_pPr()
-    pBdr = OxmlElement("w:pBdr")
-    bottom = OxmlElement("w:bottom")
-    bottom.set(qn("w:val"), "single")
-    bottom.set(qn("w:sz"), "8")
-    bottom.set(qn("w:space"), "1")
-    bottom.set(qn("w:color"), "7F8C9B")
-    pBdr.append(bottom)
-    pPr.append(pBdr)
-
-
-def fill_problem_cell(cell, number: int, q: Q, alt: bool):
-    set_cell_margins(cell, top=0.7, bottom=0.5, left=0.6, right=0.6)
+def fill_problem_cell(cell, q: Q, alt: bool):
+    """算式和写得数的横线在同一行，不写题号。"""
+    set_cell_margins(cell, top=0.2, bottom=0.1, left=1.6, right=1.0)
     set_valign(cell, "center")
     if alt:
         shade_cell(cell, "F4FAFB")
-    number_p = cell_paragraph(cell)
-    number_p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    set_paragraph_spacing(number_p, 0, 0, 11)
-    add_text(number_p, f"({number})", 8, bold=True, color="3D6F86")
-    expr = cell.add_paragraph()
-    expr.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    set_paragraph_spacing(expr, 0, 0, 20)
-    add_text(expr, f"{q.a} ", 16, color=INK)
-    add_text(expr, q.symbol, 16, bold=True, color=OP_COLOR[q.op])
-    add_text(expr, f" {q.b} {EQ}", 16, color=INK)
-    add_answer_line(cell)
+    paragraph = cell_paragraph(cell)
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    set_paragraph_spacing(paragraph, 0, 0, 16)
+    add_text(paragraph, f"{q.a} ", 14, color=INK)
+    add_text(paragraph, q.symbol, 14, bold=True, color=OP_COLOR[q.op])
+    add_text(paragraph, f" {q.b} {EQ} ", 14, color=INK)
+    add_text(paragraph, "______________", 14, color="5D6D7E")
+    tcPr = cell._tc.get_or_add_tcPr()
+    if tcPr.find(qn("w:noWrap")) is None:
+        tcPr.append(OxmlElement("w:noWrap"))
 
 
 def write_student_page(doc: Document, set_no: int, level: str, qs: list[Q], start_number: int):
@@ -627,25 +608,25 @@ def write_student_page(doc: Document, set_no: int, level: str, qs: list[Q], star
     )
     hint = doc.add_paragraph()
     set_paragraph_spacing(hint, 0, 2, 14)
-    page_label = "1–50" if start_number == 1 else "51–100"
-    add_text(hint, "口算写得数", 9, color=MUTED)
+    half = "前 50 题" if start_number == 1 else "后 50 题"
+    add_text(hint, "得数写在等号后面", 9, color=MUTED)
     add_text(hint, "   ＋加", 9, bold=True, color=OP_COLOR["+"])
     add_text(hint, "  －减", 9, bold=True, color=OP_COLOR["-"])
     add_text(hint, "  ×乘", 9, bold=True, color=OP_COLOR["*"])
     add_text(hint, "  ÷除", 9, bold=True, color=OP_COLOR["/"])
-    add_text(hint, f"    每题只算一步    限时 10 分钟    本页第 {page_label} 题", 9, color=MUTED)
+    add_text(hint, f"    每题只算一步    限时 10 分钟    本页{half}", 9, color=MUTED)
 
-    cols = 5
-    rows = 10
+    cols = 2
+    rows = 25
     table = doc.add_table(rows=rows, cols=cols)
     width = usable / cols
     set_table_fixed(table, [width] * cols)
     set_table_borders(table, color="B7C9D4", sz="6")
     for r in range(rows):
-        set_row_height(table.rows[r], 23.2)
+        set_row_height(table.rows[r], 9.55)
         for c in range(cols):
             number = start_number + r * cols + c
-            fill_problem_cell(table.cell(r, c), number, qs[number - 1], alt=(r % 2 == 1))
+            fill_problem_cell(table.cell(r, c), qs[number - 1], alt=(r % 2 == 1))
 
 
 def write_answer_page(doc: Document, set_no: int, level: str, qs: list[Q]):
@@ -672,27 +653,28 @@ def write_answer_page(doc: Document, set_no: int, level: str, qs: list[Q]):
         color=MUTED,
     )
 
-    cols = 5
-    rows = 20
+    cols = 2
+    rows = 50
     table = doc.add_table(rows=rows, cols=cols)
     width = 186 / cols
     set_table_fixed(table, [width] * cols)
     set_table_borders(table, color="E6D5D2", sz="4")
     for r in range(rows):
-        set_row_height(table.rows[r], 11.6)
+        set_row_height(table.rows[r], 4.7)
         for c in range(cols):
             number = r * cols + c + 1
             q = qs[number - 1]
             cell = table.cell(r, c)
-            set_cell_margins(cell, top=0.3, bottom=0.2, left=0.7, right=0.4)
+            set_cell_margins(cell, top=0.1, bottom=0.05, left=1.4, right=0.6)
             set_valign(cell, "center")
             if r % 2 == 1:
                 shade_cell(cell, "FDF8F7")
             paragraph = cell_paragraph(cell)
             paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            set_paragraph_spacing(paragraph, 0, 0, 14)
-            add_text(paragraph, f"({number}) ", 9, color="7F8C9B")
-            add_text(paragraph, f"{q.a}{q.symbol}{q.b}{EQ}", 10, color=INK)
+            set_paragraph_spacing(paragraph, 0, 0, 12)
+            add_text(paragraph, f"{q.a} ", 10, color=INK)
+            add_text(paragraph, q.symbol, 10, bold=True, color=OP_COLOR[q.op])
+            add_text(paragraph, f" {q.b} {EQ} ", 10, color=INK)
             add_text(paragraph, str(q.ans), 11, bold=True, color="1A5276")
 
 
@@ -892,12 +874,12 @@ def validate_document(path: Path, sets: list[list[Q]]) -> None:
                 texts.append(re.sub(r"\s+", " ", cell.text).strip())
         if (
             len(texts) == 50
-            and re.match(r"\(\d+\)", texts[0])
             and EQ in texts[0]
+            and "____" in texts[0]
             and not re.search(re.escape(EQ) + r"\s*\d", texts[0])
         ):
             student_pages.append(texts)
-        elif len(texts) == 100 and texts[0].startswith("(1)") and re.search(re.escape(EQ) + r"\d", texts[0]):
+        elif len(texts) == 100 and re.search(re.escape(EQ) + r"\s*\d", texts[0]) and not texts[0].startswith("("):
             answer_pages.append(texts)
     if len(student_pages) != 20:
         raise AssertionError(f"学生页表格数量是 {len(student_pages)}，应为 20")
@@ -908,18 +890,16 @@ def validate_document(path: Path, sets: list[list[Q]]) -> None:
         page_b = student_pages[s * 2 + 1]
         for n, q in enumerate(qs, start=1):
             cell = page_a[n - 1] if n <= 50 else page_b[n - 51]
-            if f"({n})" not in cell or q.spaced() not in cell.replace("  ", " "):
-                # 运行被拆开后，空格可能还在
-                compact_src = cell.replace(" ", "")
-                expect = f"({n}){q.a}{q.symbol}{q.b}{EQ}"
-                if expect not in compact_src:
-                    raise AssertionError(f"第{s+1}套第{n}题排版不符：期望 {expect}，实际 {cell}")
+            if re.search(r"\(\d+\)", cell):
+                raise AssertionError(f"第{s+1}套第{n}题仍有题号：{cell}")
+            if q.spaced() not in cell or "____" not in cell:
+                raise AssertionError(f"第{s+1}套第{n}题应与横线同一行：{cell}")
             symbols = re.findall("[＋－×÷]", cell)
             if symbols != [q.symbol]:
                 raise AssertionError(f"第{s+1}套第{n}题运算符号异常：{cell}")
         for n, q in enumerate(qs, start=1):
             cell = answer_pages[s][n - 1].replace(" ", "")
-            expect = f"({n}){q.a}{q.symbol}{q.b}{EQ}{q.ans}"
+            expect = f"{q.a}{q.symbol}{q.b}{EQ}{q.ans}"
             if cell != expect:
                 raise AssertionError(f"答案不符：期望 {expect}，实际 {cell}")
     # 封面例题本身必须算对
